@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aleef Anan — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eef4ee;font-family:'Syne',sans-serif;}
+.page{padding:2.5rem 2rem 4rem;max-width:820px;margin:0 auto;}
+.hero{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1.5px solid #b8d4b8;direction:ltr;}
+.hero-tag{font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;color:#6a9e6a;margin-bottom:0.8rem;}
+.hero-name{font-size:3.2rem;font-weight:800;color:#1c3d1c;line-height:1;letter-spacing:-1px;}
+.hero-sub{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.85rem;color:#5a7a5a;margin-top:0.6rem;font-weight:300;letter-spacing:1px;}
+.sec-title-main{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.65rem;letter-spacing:4px;color:#6a9e6a;margin-bottom:1.2rem;font-weight:600;direction:rtl;}
+.list{display:flex;flex-direction:column;}
+.item{border-top:1px solid #c2d9c2;cursor:pointer;}
+.item:last-child{border-bottom:1px solid #c2d9c2;}
+.item-row{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;direction:rtl;}
+.item-right{display:flex;align-items:center;gap:1rem;}
+.item-num{font-size:0.65rem;color:#a0bfa0;letter-spacing:2px;min-width:24px;}
+.item-title{font-family:'Noto Sans Hebrew',sans-serif;font-size:1rem;font-weight:600;color:#1c3d1c;}
+.item-sub{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.7rem;color:#7a9e7a;margin-top:2px;font-weight:300;}
+.item-arrow{font-size:1.1rem;color:#6a9e6a;transition:transform 0.25s;flex-shrink:0;}
+.item.open .item-arrow{transform:rotate(45deg);}
+.item-body{max-height:0;overflow:hidden;transition:max-height 0.5s ease;}
+.item.open .item-body{max-height:5000px;}
+
+/* תקציר */
+.summary-body{padding:0.5rem 0 1.2rem;direction:rtl;}
+.sum-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.2rem;}
+.sum-kpi{background:#d4edda;border-radius:8px;padding:0.7rem 0.5rem;text-align:center;}
+.sum-kpi-val{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#1c3d1c;}
+.sum-kpi-label{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.58rem;color:#3d5c3d;margin-top:3px;}
+.sum-section{margin-bottom:1rem;}
+.sum-section-title{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.72rem;font-weight:600;color:#1c3d1c;margin-bottom:0.5rem;padding-bottom:4px;border-bottom:1px solid #c2d9c2;}
+.sum-text{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.78rem;color:#3d5c3d;line-height:1.85;font-weight:300;}
+.sum-text ol,.sum-text ul{margin-right:1.2rem;margin-top:0.4rem;}
+.sum-text li{margin-bottom:3px;}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:0.5rem;}
+.flow-step{background:#d4edda;border:1px solid #b8d4b8;border-radius:6px;padding:5px 10px;font-family:'Noto Sans Hebrew',sans-serif;font-size:0.65rem;color:#1c3d1c;text-align:center;}
+.flow-arrow{color:#6a9e6a;font-size:0.8rem;}
+.schema{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0.5rem;}
+.schema-box{background:white;border:1px solid #c2d9c2;border-radius:6px;padding:6px 10px;}
+.schema-box.center{border:2px solid #6a9e6a;background:#f0f7f0;}
+.schema-title{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;color:#1c3d1c;margin-bottom:3px;}
+.schema-fields{font-size:0.58rem;color:#5a7a5a;line-height:1.6;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.5rem;}
+.tag{background:#d4edda;border:1px solid #b8d4b8;border-radius:12px;padding:3px 10px;font-size:0.6rem;color:#1c3d1c;}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0.5rem;}
+.finding{background:white;border:1px solid #c2d9c2;border-radius:8px;padding:8px 10px;}
+.finding-title{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.65rem;font-weight:600;color:#6a9e6a;margin-bottom:3px;}
+.finding-val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#1c3d1c;}
+.finding-desc{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.6rem;color:#5a7a5a;margin-top:2px;line-height:1.5;}
+
+/* shared */
+.sec{margin-bottom:1rem;}
+.sec-title{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.72rem;font-weight:600;color:#1c3d1c;margin-bottom:0.6rem;padding-bottom:4px;border-bottom:1px solid #c2d9c2;direction:rtl;}
+.desc-inner{padding:0.4rem 0 1rem;font-family:'Noto Sans Hebrew',sans-serif;font-size:0.84rem;color:#3d5c3d;line-height:1.85;font-weight:300;direction:rtl;}
+.code-block{background:#1e2e1e;border-radius:10px;padding:1.2rem 1.4rem;margin:0 0 1rem;overflow-x:auto;direction:ltr;max-height:340px;overflow-y:auto;}
+.code-block pre{font-family:'Courier New',monospace;font-size:0.7rem;line-height:1.7;color:#c8e6c8;white-space:pre;}
+.kw{color:#7dd87d;}.cm{color:#6a8a6a;font-style:italic;}.st{color:#e6c87d;}
+.rq{background:#f0f7f0;border-right:4px solid #6a9e6a;padding:0.8rem 1rem;border-radius:6px;margin-bottom:1rem;direction:rtl;}
+.rq-title{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.7rem;font-weight:600;color:#1c3d1c;margin-bottom:0.5rem;}
+.rq ol,.rq ul{margin-right:1.2rem;font-family:'Noto Sans Hebrew',sans-serif;font-size:0.75rem;color:#3d5c3d;line-height:1.9;}
+.data-table{width:100%;font-size:0.62rem;border-collapse:collapse;direction:ltr;}
+.data-table th{background:#2a3e2a;color:#a0d0a0;padding:5px 8px;text-align:left;font-weight:600;}
+.data-table td{padding:4px 8px;color:#c8e6c8;border-bottom:1px solid #2a3a2a;}
+.data-table tr:nth-child(even) td{background:#242e24;}
+.table-wrap{background:#1e2e1e;border-radius:10px;overflow:hidden;margin-bottom:1rem;}
+.table-title{background:#2a3e2a;color:#7dd87d;font-size:0.65rem;letter-spacing:2px;padding:6px 10px;}
+.stats-box{background:white;border:1px solid #c2d9c2;border-radius:8px;padding:0.8rem;margin-bottom:0.8rem;direction:rtl;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.stat-item{background:#f0f7f0;border-radius:6px;padding:6px 8px;}
+.stat-label{font-size:0.56rem;color:#6a9e6a;font-weight:600;font-family:'Noto Sans Hebrew',sans-serif;}
+.stat-val{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:#1c3d1c;}
+.cmd-box{background:#fff7e6;border-right:4px solid #c8a96e;padding:0.6rem 0.8rem;border-radius:6px;margin-bottom:6px;direction:rtl;}
+.cmd-code{font-family:'Courier New',monospace;font-size:0.6rem;color:#1a2a1a;background:#eef4ee;padding:3px 6px;border-radius:3px;direction:ltr;display:inline-block;margin-bottom:4px;}
+.cmd-desc{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.65rem;color:#5a4a1a;}
+/* PBI */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1rem;}
+.kpi{background:#d4edda;border-radius:8px;padding:0.7rem 0.4rem;text-align:center;}
+.kpi-label{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.55rem;color:#3d5c3d;font-weight:600;margin-bottom:4px;}
+.kpi-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#1c3d1c;}
+.kpi-sub{font-size:0.46rem;color:#6a9e6a;margin-top:2px;}
+.chart-box{background:white;border-radius:10px;padding:1rem;border:1px solid #c2d9c2;margin-bottom:1rem;}
+.chart-title{font-family:'Noto Sans Hebrew',sans-serif;font-size:0.72rem;font-weight:600;color:#1c3d1c;margin-bottom:0.8rem;text-align:center;}
+.donut-wrap{display:flex;align-items:center;gap:16px;justify-content:center;}
+.donut-legend{display:flex;flex-direction:column;gap:5px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.6rem;color:#3d5c3d;font-family:'Noto Sans Hebrew',sans-serif;}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.bar-chart{display:flex;flex-direction:column;gap:5px;}
+.bar-row{display:flex;align-items:center;gap:8px;direction:ltr;}
+.bar-label{font-size:0.6rem;color:#5a7a5a;min-width:52px;text-align:right;font-family:'Noto Sans Hebrew',sans-serif;}
+.bar-track{flex:1;background:#eef4ee;border-radius:3px;height:14px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;}
+.bar-val{font-size:0.6rem;color:#1c3d1c;min-width:30px;font-weight:600;}
+.sec-total{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#1c3d1c;text-align:center;}
+.sec-sub2{font-size:0.58rem;color:#6a9e6a;text-align:center;margin-bottom:0.8rem;}
+.sec-tbl{width:100%;font-size:0.65rem;border-collapse:collapse;direction:rtl;}
+.sec-tbl th{color:#6a9e6a;font-weight:600;padding:4px 8px;border-bottom:1px solid #c2d9c2;text-align:right;font-family:'Noto Sans Hebrew',sans-serif;}
+.sec-tbl td{padding:4px 8px;color:#3d5c3d;border-bottom:1px solid #eef4ee;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.footer{margin-top:3rem;font-size:0.62rem;color:#9ab89a;letter-spacing:3px;direction:ltr;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-tag">Portfolio · Data Analyst</div>
+    <div class="hero-name">Aleef Anan</div>
+    <div class="hero-sub">ניתוח נתונים · SQL · Python · Power BI</div>
+  </div>
+
+  <div class="sec-title-main">פרויקטים</div>
+  <div class="list">
+
+    <!-- תקציר -->
+    <div class="item" id="i0" onclick="toggle('i0')">
+      <div class="item-row">
+        <div class="item-right">
+          <div class="item-num">00</div>
+          <div><div class="item-title">תקציר</div><div class="item-sub">סקירת הפרויקט · מטרות · ממצאים</div></div>
+        </div>
+        <div class="item-arrow">+</div>
+      </div>
+      <div class="item-body">
+        <div class="summary-body">
+          <div class="sum-kpis">
+            <div class="sum-kpi"><div class="sum-kpi-val">3,760</div><div class="sum-kpi-label">סך תושבים</div></div>
+            <div class="sum-kpi"><div class="sum-kpi-val">83%</div><div class="sum-kpi-label">כיסוי ביטוחי</div></div>
+            <div class="sum-kpi"><div class="sum-kpi-val">20</div><div class="sum-kpi-label">קבוצות גיל</div></div>
+            <div class="sum-kpi"><div class="sum-kpi-val">5</div><div class="sum-kpi-label">טבלאות SQL</div></div>
+          </div>
+          <div class="sum-section">
+            <div class="sum-section-title">מטרת הפרויקט</div>
+            <div class="sum-text">ניתוח דמוגרפי וחברתי-מוסדי של ישוב סלמה שבגליל התחתון. המטרה: לספק תמונת מצב מבוססת נתונים על התפלגות האוכלוסייה לפי גיל, ולבחון את השפעתה על כיסוי ביטוחי, זכאות להטבות וחלוקת משאבי כוחות הביטחון.</div>
+          </div>
+          <div class="sum-section">
+            <div class="sum-section-title">שאלות מחקר</div>
+            <div class="sum-text"><ol>
+              <li>מהי התפלגות האוכלוסייה לפי קבוצות גיל וכמה מכל קבוצה מבוטחים?</li>
+              <li>האם קיימים פערים בגישה לשירותי בריאות וביטוח בין קבוצות גיל?</li>
+              <li>מהי התפלגות מקבלי ההטבות לפי גיל ומה שיעורם מהאוכלוסייה?</li>
+              <li>כיצד מחולקים משאבי כוחות הביטחון לפי גיל וסוג שירות?</li>
+              <li>אילו קבוצות גיל דורשות תכנון מדיניות ממוקד?</li>
+            </ol></div>
+          </div>
+          <div class="sum-section">
+            <div class="sum-section-title">תהליך העבודה</div>
+            <div class="flow">
+              <div class="flow-step">🗄️ SQL Server<br>בניית מסד נתונים</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">📄 CSV Export<br>ייצוא 5 טבלאות</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">🐍 Python / pandas<br>ניתוח וזיהוי חריגים</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">📊 Power BI<br>דשבורד אינטראקטיבי</div>
+            </div>
+          </div>
+          <div class="sum-section">
+            <div class="sum-section-title">מבנה מסד הנתונים</div>
+            <div class="schema">
+              <div class="schema-box center"><div class="schema-title">⭐ AgeGroups</div><div class="schema-fields">AgeGroupID (PK)<br>AgeRange · PopulationCount</div></div>
+              <div class="schema-box"><div class="schema-title">HealthInsurance</div><div class="schema-fields">FundName · AgeGroupID (FK)<br>InsuredCount</div></div>
+              <div class="schema-box"><div class="schema-title">NationalInsurance</div><div class="schema-fields">EmploymentStatus · AgeGroupID (FK)<br>InsuredCount</div></div>
+              <div class="schema-box"><div class="schema-title">Allowances</div><div class="schema-fields">AllowanceType · AgeGroupID (FK)<br>RecipientCount</div></div>
+              <div class="schema-box"><div class="schema-title">SecurityForces</div><div class="schema-fields">ForceType · AgeGroupID (FK)<br>ServantCount</div></div>
+            </div>
+          </div>
+          <div class="sum-section">
+            <div class="sum-section-title">ממצאים מרכזיים</div>
+            <div class="findings">
+              <div class="finding"><div class="finding-title">אוכלוסייה</div><div class="finding-val">3,760</div><div class="finding-desc">20 קבוצות גיל, התפלגות אחידה 180–196</div></div>
+              <div class="finding"><div class="finding-title">כיסוי ביטוחי</div><div class="finding-val">83–84%</div><div class="finding-desc">3,120 בקופות · 3,176 בביטוח לאומי</div></div>
+              <div class="finding"><div class="finding-title">מקבלי קצבאות</div><div class="finding-val">1,174</div><div class="finding-desc">31.2% מהאוכלוסייה, ריכוז בגילאי 65+</div></div>
+              <div class="finding"><div class="finding-title">כוחות ביטחון</div><div class="finding-val">850</div><div class="finding-desc">22.6% מהאוכלוסייה, מרוכזים בגילאים 15–35</div></div>
+            </div>
+          </div>
+          <div class="sum-section">
+            <div class="sum-section-title">כלים</div>
+            <div class="tags">
+              <div class="tag">Python</div><div class="tag">pandas</div><div class="tag">SQL Server</div>
+              <div class="tag">Power BI</div><div class="tag">DAX</div><div class="tag">Jupyter</div><div class="tag">Star Schema</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQL Basic -->
+    <div class="item" id="i1" onclick="toggle('i1')">
+      <div class="item-row">
+        <div class="item-right">
+          <div class="item-num">01</div>
+          <div><div class="item-title">SQL Basic</div><div class="item-sub">עיצוב מסד נתונים · T-SQL</div></div>
+        </div>
+        <div class="item-arrow">+</div>
+      </div>
+      <div class="item-body">
+        <div class="desc-inner">פיתוח מלא של מסד נתונים דמוגרפי לכפר סלאמה. עיצוב הסכמה מאפס — 5 טבלאות עם אילוצים ומפתחות זרים.</div>
+        <div class="table-wrap">
+          <div class="table-title">AgeGroups — 20 רשומות</div>
+          <table class="data-table">
+            <tr><th>AgeGroupID</th><th>AgeRange</th><th>PopulationCount</th></tr>
+            <tr><td>1</td><td>0-4</td><td>180</td></tr><tr><td>2</td><td>5-9</td><td>196</td></tr>
+            <tr><td>3</td><td>10-14</td><td>180</td></tr><tr><td>4</td><td>15-19</td><td>196</td></tr>
+            <tr><td>5</td><td>20-24</td><td>180</td></tr><tr><td>6</td><td>25-29</td><td>196</td></tr>
+            <tr><td>7</td><td>30-34</td><td>180</td></tr><tr><td>8</td><td>35-39</td><td>196</td></tr>
+            <tr><td>9</td><td>40-44</td><td>180</td></tr><tr><td>10</td><td>45-49</td><td>196</td></tr>
+            <tr><td>...</td><td>...</td><td>...</td></tr><tr><td>20</td><td>95+</td><td>196</td></tr>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <div class="table-title">SecurityForces — סיכום לפי סוג</div>
+          <table class="data-table">
+            <tr><th>ForceType</th><th>TotalServants</th></tr>
+            <tr><td>ForceA (משטרה)</td><td>285</td></tr><tr><td>ForceB (צבא)</td><td>190</td></tr>
+            <tr><td>ForceC (מג"ב)</td><td>150</td></tr><tr><td>ForceD (כבאות)</td><td>110</td></tr>
+            <tr><td>ForceE (מד"א)</td><td>70</td></tr><tr><td>ForceF (ביטחון פנים)</td><td>25</td></tr>
+            <tr><td>ForceG (שמירה)</td><td>20</td></tr>
+          </table>
+        </div>
+        <div class="code-block"><pre><span class="kw">CREATE DATABASE</span> [sllama_village];
+<span class="kw">USE</span> [sllama_village];
+
+<span class="kw">CREATE TABLE</span> AgeGroups (
+    AgeGroupID      <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+    AgeRange        <span class="kw">NVARCHAR</span>(20) <span class="kw">NOT NULL UNIQUE</span>,
+    PopulationCount <span class="kw">INT NOT NULL CHECK</span> (PopulationCount >= 0)
+);
+<span class="kw">CREATE TABLE</span> HealthInsurance (
+    HealthID     <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+    FundName     <span class="kw">NVARCHAR</span>(30) <span class="kw">NOT NULL</span>,
+    AgeGroupID   <span class="kw">INT NOT NULL</span>,
+    InsuredCount <span class="kw">INT NOT NULL CHECK</span> (InsuredCount >= 0),
+    <span class="kw">CONSTRAINT</span> FK_HealthInsurance_AgeGroups
+        <span class="kw">FOREIGN KEY</span> (AgeGroupID) <span class="kw">REFERENCES</span> AgeGroups(AgeGroupID)
+);
+<span class="kw">CREATE TABLE</span> NationalInsurance (
+    NI_ID            <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+    EmploymentStatus <span class="kw">NVARCHAR</span>(30) <span class="kw">NOT NULL</span>,
+    AgeGroupID       <span class="kw">INT NOT NULL</span>,
+    InsuredCount     <span class="kw">INT NOT NULL CHECK</span> (InsuredCount >= 0),
+    <span class="kw">CONSTRAINT</span> FK_NationalInsurance_AgeGroups
+        <span class="kw">FOREIGN KEY</span> (AgeGroupID) <span class="kw">REFERENCES</span> AgeGroups(AgeGroupID)
+);
+<span class="kw">CREATE TABLE</span> Allowances (
+    AllowanceID    <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+    AllowanceType  <span class="kw">NVARCHAR</span>(40) <span class="kw">NOT NULL</span>,
+    AgeGroupID     <span class="kw">INT NOT NULL</span>,
+    RecipientCount <span class="kw">INT NOT NULL CHECK</span> (RecipientCount >= 0),
+    <span class="kw">CONSTRAINT</span> FK_Allowances_AgeGroups
+        <span class="kw">FOREIGN KEY</span> (AgeGroupID) <span class="kw">REFERENCES</span> AgeGroups(AgeGroupID)
+);
+<span class="kw">CREATE TABLE</span> SecurityForces (
+    ServiceID    <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+    ForceType    <span class="kw">NVARCHAR</span>(30) <span class="kw">NOT NULL</span>,
+    AgeGroupID   <span class="kw">INT NOT NULL</span>,
+    ServantCount <span class="kw">INT NOT NULL CHECK</span> (ServantCount >= 0),
+    <span class="kw">CONSTRAINT</span> FK_SecurityForces_AgeGroups
+        <span class="kw">FOREIGN KEY</span> (AgeGroupID) <span class="kw">REFERENCES</span> AgeGroups(AgeGroupID)
+);
+<span class="kw">SELECT</span> ForceType, <span class="kw">SUM</span>(ServantCount) <span class="kw">AS</span> TotalServants
+<span class="kw">FROM</span> SecurityForces <span class="kw">GROUP BY</span> ForceType;
+<span class="kw">SELECT</span> AgeRange, PopulationCount
+<span class="kw">FROM</span> AgeGroups <span class="kw">ORDER BY</span> AgeGroupID;</pre></div>
+      </div>
+    </div>
+
+    <!-- Python -->
+    <div class="item" id="i2" onclick="toggle('i2')">
+      <div class="item-row">
+        <div class="item-right">
+          <div class="item-num">02</div>
+          <div><div class="item-title">Python</div><div class="item-sub">Pandas · Matplotlib · Seaborn · NumPy</div></div>
+        </div>
+        <div class="item-arrow">+</div>
+      </div>
+      <div class="item-body">
+        <div class="rq">
+          <div class="rq-title">שאלות מחקריות</div>
+          <ol>
+            <li>מהי התפלגות האוכלוסייה לפי קבוצות גיל וכמה אחוזים מכל קבוצה מבוטחים בקופות ובביטוח לאומי?</li>
+            <li>האם יש פערים בגישה לשירותי בריאות וביטוח בין קבוצות גיל?</li>
+            <li>מהי התפלגות מקבלי ההטבות לפי גיל ביחס לאוכלוסייה הכללית?</li>
+            <li>כיצד מחולקים משאבי כוחות הביטחון לפי גיל; האם יש ריכוז גילאי בשירותים מסוימים?</li>
+            <li>אילו קבוצות גיל דורשות תכנון מדיניות בבריאות, רווחה וגיוס?</li>
+          </ol>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">קוד — יצירת DataFrames</div>
+          <div class="code-block"><pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+age_data = [(<span class="st">'0-4'</span>,180),(<span class="st">'5-9'</span>,196),(<span class="st">'10-14'</span>,180),(<span class="st">'15-19'</span>,196),
+  (<span class="st">'20-24'</span>,180),(<span class="st">'25-29'</span>,196),(<span class="st">'30-34'</span>,180),(<span class="st">'35-39'</span>,196),
+  (<span class="st">'40-44'</span>,180),(<span class="st">'45-49'</span>,196),(<span class="st">'50-54'</span>,180),(<span class="st">'55-59'</span>,196),
+  (<span class="st">'60-64'</span>,180),(<span class="st">'65-69'</span>,196),(<span class="st">'70-74'</span>,180),(<span class="st">'75-79'</span>,196),
+  (<span class="st">'80-84'</span>,180),(<span class="st">'85-89'</span>,196),(<span class="st">'90-94'</span>,180),(<span class="st">'95+'</span>,196)]
+age_df = pd.DataFrame(age_data, columns=[<span class="st">'AgeRange'</span>,<span class="st">'PopulationCount'</span>])
+age_df.index += 1; age_df.index.name = <span class="st">'AgeGroupID'</span>
+
+health_data = [(<span class="st">'FundA'</span>,1,150),(<span class="st">'FundB'</span>,2,160),(<span class="st">'FundC'</span>,3,140),(<span class="st">'FundD'</span>,4,150),
+  (<span class="st">'FundA'</span>,5,155),(<span class="st">'FundB'</span>,6,165),(<span class="st">'FundC'</span>,7,145),(<span class="st">'FundD'</span>,8,150),
+  (<span class="st">'FundA'</span>,9,158),(<span class="st">'FundB'</span>,10,168),(<span class="st">'FundC'</span>,11,148),(<span class="st">'FundD'</span>,12,152),
+  (<span class="st">'FundA'</span>,13,160),(<span class="st">'FundB'</span>,14,170),(<span class="st">'FundC'</span>,15,150),(<span class="st">'FundD'</span>,16,155),
+  (<span class="st">'FundA'</span>,17,162),(<span class="st">'FundB'</span>,18,172),(<span class="st">'FundC'</span>,19,152),(<span class="st">'FundD'</span>,20,158)]
+health_df = pd.DataFrame(health_data, columns=[<span class="st">'FundName'</span>,<span class="st">'AgeGroupID'</span>,<span class="st">'InsuredCount'</span>])
+
+ni_data = [(<span class="st">'Employed'</span>,1,180),(<span class="st">'Employed'</span>,2,196),(<span class="st">'Employed'</span>,3,180),
+  (<span class="st">'Unemployed'</span>,4,120),(<span class="st">'Unemployed'</span>,5,150),(<span class="st">'Employed'</span>,6,160),
+  (<span class="st">'Employed'</span>,7,120),(<span class="st">'PartTime'</span>,8,130),(<span class="st">'Unemployed'</span>,9,155),
+  (<span class="st">'Employed'</span>,10,140),(<span class="st">'Unemployed'</span>,11,150),(<span class="st">'Employed'</span>,12,135),
+  (<span class="st">'Unemployed'</span>,13,145),(<span class="st">'Retired'</span>,14,180),(<span class="st">'Retired'</span>,15,180),
+  (<span class="st">'Retired'</span>,16,185),(<span class="st">'Retired'</span>,17,170),(<span class="st">'Retired'</span>,18,175),
+  (<span class="st">'Retired'</span>,19,165),(<span class="st">'Retired'</span>,20,160)]
+ni_df = pd.DataFrame(ni_data, columns=[<span class="st">'EmploymentStatus'</span>,<span class="st">'AgeGroupID'</span>,<span class="st">'InsuredCount'</span>])</pre></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">טבלת joined — כל הנתונים לפי AgeGroupID</div>
+          <div class="table-wrap">
+            <div class="table-title">joined — 20 שורות</div>
+            <table class="data-table">
+              <tr><th>AgeGroupID</th><th>AgeRange</th><th>Population</th><th>Health</th><th>NI</th><th>Allowance</th><th>Servants</th></tr>
+              <tr><td>1</td><td>0-4</td><td>180</td><td>150</td><td>180</td><td>180</td><td>0</td></tr>
+              <tr><td>2</td><td>5-9</td><td>196</td><td>160</td><td>196</td><td>196</td><td>0</td></tr>
+              <tr><td>3</td><td>10-14</td><td>180</td><td>140</td><td>180</td><td>20</td><td>0</td></tr>
+              <tr><td>4</td><td>15-19</td><td>196</td><td>150</td><td>120</td><td>25</td><td>60</td></tr>
+              <tr><td>5</td><td>20-24</td><td>180</td><td>155</td><td>150</td><td>30</td><td>70</td></tr>
+              <tr><td>6</td><td>25-29</td><td>196</td><td>165</td><td>160</td><td>28</td><td>110</td></tr>
+              <tr><td>7</td><td>30-34</td><td>180</td><td>145</td><td>120</td><td>35</td><td>100</td></tr>
+              <tr><td>8</td><td>35-39</td><td>196</td><td>150</td><td>130</td><td>30</td><td>60</td></tr>
+              <tr><td>9</td><td>40-44</td><td>180</td><td>158</td><td>155</td><td>40</td><td>45</td></tr>
+              <tr><td>10</td><td>45-49</td><td>196</td><td>168</td><td>140</td><td>45</td><td>50</td></tr>
+              <tr><td>11</td><td>50-54</td><td>180</td><td>148</td><td>150</td><td>50</td><td>55</td></tr>
+              <tr><td>12</td><td>55-59</td><td>196</td><td>152</td><td>135</td><td>55</td><td>30</td></tr>
+              <tr><td>13</td><td>60-64</td><td>180</td><td>160</td><td>145</td><td>35</td><td>35</td></tr>
+              <tr><td>14</td><td>65-69</td><td>196</td><td>170</td><td>180</td><td>40</td><td>40</td></tr>
+              <tr><td>15</td><td>70-74</td><td>180</td><td>150</td><td>180</td><td>45</td><td>45</td></tr>
+              <tr><td>16</td><td>75-79</td><td>196</td><td>155</td><td>185</td><td>50</td><td>20</td></tr>
+              <tr><td>17</td><td>80-84</td><td>180</td><td>162</td><td>170</td><td>60</td><td>25</td></tr>
+              <tr><td>18</td><td>85-89</td><td>196</td><td>172</td><td>175</td><td>65</td><td>30</td></tr>
+              <tr><td>19</td><td>90-94</td><td>180</td><td>152</td><td>165</td><td>70</td><td>35</td></tr>
+              <tr><td>20</td><td>95+</td><td>196</td><td>158</td><td>160</td><td>75</td><td>40</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">סטטיסטיקה תיאורית</div>
+          <div class="stats-box">
+            <div class="stats-grid">
+              <div class="stat-item"><div class="stat-label">PopulationCount mean</div><div class="stat-val">188.0</div></div>
+              <div class="stat-item"><div class="stat-label">Health_Insured mean</div><div class="stat-val">156.0</div></div>
+              <div class="stat-item"><div class="stat-label">NI_Insured mean</div><div class="stat-val">158.8</div></div>
+              <div class="stat-item"><div class="stat-label">Allowance mean</div><div class="stat-val">58.7</div></div>
+              <div class="stat-item"><div class="stat-label">ServantCount mean</div><div class="stat-val">42.5</div></div>
+              <div class="stat-item"><div class="stat-label">Allowance std</div><div class="stat-val">46.78</div></div>
+              <div class="stat-item"><div class="stat-label">Health min / max</div><div class="stat-val">140 / 172</div></div>
+              <div class="stat-item"><div class="stat-label">NI min / max</div><div class="stat-val">120 / 196</div></div>
+              <div class="stat-item"><div class="stat-label">Servants min / max</div><div class="stat-val">0 / 110</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">ביטוח לאומי לפי סטטוס תעסוקה</div>
+          <div class="table-wrap">
+            <div class="table-title">by_ni_status — groupby EmploymentStatus</div>
+            <table class="data-table">
+              <tr><th>EmploymentStatus</th><th>TotalNI</th><th>MeanNI</th><th>AgeGroups</th></tr>
+              <tr><td>Retired</td><td>1,215</td><td>173.6</td><td>7</td></tr>
+              <tr><td>Employed</td><td>1,111</td><td>158.7</td><td>7</td></tr>
+              <tr><td>Unemployed</td><td>720</td><td>144.0</td><td>5</td></tr>
+              <tr><td>PartTime</td><td>130</td><td>130.0</td><td>1</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">קופות חולים — סה"כ לפי FundName</div>
+          <div class="table-wrap">
+            <div class="table-title">by_fund — groupby FundName</div>
+            <table class="data-table">
+              <tr><th>FundName</th><th>TotalInsured</th><th>AgeGroupsCovered</th></tr>
+              <tr><td>FundB (כללית)</td><td>835</td><td>5</td></tr>
+              <tr><td>FundA (מכבי)</td><td>785</td><td>5</td></tr>
+              <tr><td>FundD (לאומית)</td><td>765</td><td>5</td></tr>
+              <tr><td>FundC (מאוחדת)</td><td>735</td><td>5</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">כוחות ביטחון — groupby ForceType</div>
+          <div class="table-wrap">
+            <div class="table-title">by_force — TotalServants + MeanPerAgeGroup</div>
+            <table class="data-table">
+              <tr><th>ForceType</th><th>TotalServants</th><th>MeanPerAgeGroup</th><th>AgeGroups</th></tr>
+              <tr><td>ForceA (משטרה)</td><td>285</td><td>71.25</td><td>4</td></tr>
+              <tr><td>ForceB (צבא)</td><td>190</td><td>47.50</td><td>4</td></tr>
+              <tr><td>ForceC (מג"ב)</td><td>150</td><td>37.50</td><td>4</td></tr>
+              <tr><td>ForceD (כבאות)</td><td>110</td><td>27.50</td><td>4</td></tr>
+              <tr><td>ForceE (מד"א)</td><td>70</td><td>35.00</td><td>2</td></tr>
+              <tr><td>ForceF (ביטחון פנים)</td><td>25</td><td>25.00</td><td>1</td></tr>
+              <tr><td>ForceG (שמירה)</td><td>20</td><td>20.00</td><td>1</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">ניתוח IQR — ערכים קיצוניים (4 שורות)</div>
+          <div class="table-wrap">
+            <div class="table-title">outliers — זוהו לפי IQR</div>
+            <table class="data-table">
+              <tr><th>AgeGroupID</th><th>AgeRange</th><th>Population</th><th>Health</th><th>NI</th><th>Allowance</th><th>Servants</th></tr>
+              <tr><td>1</td><td>0-4</td><td>180</td><td>150</td><td>180</td><td>180</td><td>0</td></tr>
+              <tr><td>2</td><td>5-9</td><td>196</td><td>160</td><td>196</td><td>196</td><td>0</td></tr>
+              <tr><td>6</td><td>25-29</td><td>196</td><td>165</td><td>160</td><td>28</td><td>110</td></tr>
+              <tr><td>7</td><td>30-34</td><td>180</td><td>145</td><td>120</td><td>35</td><td>100</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title">פקודות מרכזיות</div>
+          <div class="cmd-box"><div class="cmd-code">health_df.groupby('FundName')['InsuredCount'].sum()</div><div class="cmd-desc">קיבוץ לפי קופה וחישוב סך מבוטחים — בסיס לגרף עוגה</div></div>
+          <div class="cmd-box"><div class="cmd-code">final_df.select_dtypes(include='number').corr()</div><div class="cmd-desc">מטריצת מתאמים בין כל המשתנים המספריים</div></div>
+          <div class="cmd-box"><div class="cmd-code">sec_df.pivot_table(index='ForceType', columns='AgeGroupID', values='ServantCount', aggfunc='sum')</div><div class="cmd-desc">טבלת ציר — כוחות ביטחון לפי סוג וקבוצת גיל</div></div>
+          <div class="cmd-box"><div class="cmd-code">sns.heatmap(corr, annot=True, fmt=".2f", cmap='coolwarm')</div><div class="cmd-desc">הצגת מטריצת מתאמים כ-heatmap</div></div>
+        </div>
+
+        <div class="rq">
+          <div class="rq-title">סיכום ממצאים</div>
+          <ul>
+            <li>סך אוכלוסייה: 3,760 — התפלגות אחידה 180–196 לכל קבוצת גיל</li>
+            <li>כיסוי ביטוחי גבוה: 3,120 בקופות (83%) ו-3,176 בביטוח לאומי (84.5%)</li>
+            <li>קצבאות: 1,174 מקבלים — ריכוז גבוה בקבוצות צעירות (TypeA) ומבוגרות (TypeI/J)</li>
+            <li>כוחות ביטחון: 850 — ForceA (משטרה) הגדולה ביותר עם 285 אנשים</li>
+            <li>זוהו 4 שורות חריגות לפי IQR הדורשות בדיקת איכות נתונים</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Power BI -->
+    <div class="item" id="i3" onclick="toggle('i3')">
+      <div class="item-row">
+        <div class="item-right">
+          <div class="item-num">03</div>
+          <div><div class="item-title">Power BI</div><div class="item-sub">DAX · Star Schema · Data Visualization</div></div>
+        </div>
+        <div class="item-arrow">+</div>
+      </div>
+      <div class="item-body">
+        <div class="desc-inner">ניתוח דמוגרפי — כפר סלמה. דשבורד אינטראקטיבי המציג KPIs, התפלגות ביטוח בריאות, כוחות ביטחון, קצבאות וביטוח לאומי לפי קבוצות גיל.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-label">אוכלוסייה</div><div class="kpi-val">3,760</div><div class="kpi-sub">Sum of PopulationCount</div></div>
+          <div class="kpi"><div class="kpi-label">בריאות</div><div class="kpi-val">3,120</div><div class="kpi-sub">Sum of TotalInsured</div></div>
+          <div class="kpi"><div class="kpi-label">ביטוח לאומי</div><div class="kpi-val">3,176</div><div class="kpi-sub">Sum of TotalNI</div></div>
+          <div class="kpi"><div class="kpi-label">ביטחון</div><div class="kpi-val">850</div><div class="kpi-sub">Sum of ServantCount</div></div>
+          <div class="kpi"><div class="kpi-label">קצבאות</div><div class="kpi-val">1,174</div><div class="kpi-sub">Sum of Allowance_Recipients</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">פילוח אוכלוסייה לפי גיל</div>
+          <div class="bar-chart">
+            <div class="bar-row"><div class="bar-label">0-4</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">5-9</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">10-14</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">15-19</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">20-24</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">25-29</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">30-34</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">35-39</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">40-44</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">45-49</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">50-54</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">55-59</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">60-64</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">65-69</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">70-74</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">75-79</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">80-84</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">85-89</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">90-94</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#5a9e5a"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">95+</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#5a9e5a"></div></div><div class="bar-val">196</div></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="chart-box">
+            <div class="chart-title">חלוקת מבוטחים לפי קופת חולים</div>
+            <div class="donut-wrap">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle cx="45" cy="45" r="32" fill="none" stroke="#6ab4f0" stroke-width="16" stroke-dasharray="53.5 147.4" stroke-dashoffset="0"/>
+                <circle cx="45" cy="45" r="32" fill="none" stroke="#f0a96a" stroke-width="16" stroke-dasharray="50.5 150.4" stroke-dashoffset="-53.5"/>
+                <circle cx="45" cy="45" r="32" fill="none" stroke="#a0c8a0" stroke-width="16" stroke-dasharray="49.2 151.7" stroke-dashoffset="-104"/>
+                <circle cx="45" cy="45" r="32" fill="none" stroke="#b0b0b0" stroke-width="16" stroke-dasharray="47.2 153.7" stroke-dashoffset="-153.2"/>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:#6ab4f0"></div>כללית — 835 (26.76%)</div>
+                <div class="legend-item"><div class="legend-dot" style="background:#f0a96a"></div>מכבי — 785 (25.16%)</div>
+                <div class="legend-item"><div class="legend-dot" style="background:#a0c8a0"></div>מאוחדת — 765 (24.52%)</div>
+                <div class="legend-item"><div class="legend-dot" style="background:#b0b0b0"></div>לאומית — 735 (23.56%)</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">סך כוחות ביטחון</div>
+            <div class="sec-total">850</div>
+            <div class="sec-sub2">Sum of TotalServants</div>
+            <table class="sec-tbl">
+              <tr><th>כינוי</th><th>סוג</th><th>סה"כ</th></tr>
+              <tr><td>משטרה</td><td>ForceA</td><td>285</td></tr>
+              <tr><td>צבא</td><td>ForceB</td><td>190</td></tr>
+              <tr><td>מג"ב</td><td>ForceC</td><td>150</td></tr>
+              <tr><td>כבאות</td><td>ForceD</td><td>110</td></tr>
+              <tr><td>מד"א</td><td>ForceE</td><td>70</td></tr>
+              <tr><td>ביטחון פנים</td><td>ForceF</td><td>25</td></tr>
+              <tr><td>שמירה</td><td>ForceG</td><td>20</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">ביטוח לאומי לפי סטטוס תעסוקה</div>
+          <div class="bar-chart">
+            <div class="bar-row"><div class="bar-label">Retired</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#4a8a6a"></div></div><div class="bar-val">1,215</div></div>
+            <div class="bar-row"><div class="bar-label">Employed</div><div class="bar-track"><div class="bar-fill" style="width:91%;background:#4a8a6a"></div></div><div class="bar-val">1,111</div></div>
+            <div class="bar-row"><div class="bar-label">Unemployed</div><div class="bar-track"><div class="bar-fill" style="width:59%;background:#4a8a6a"></div></div><div class="bar-val">720</div></div>
+            <div class="bar-row"><div class="bar-label">PartTime</div><div class="bar-track"><div class="bar-fill" style="width:11%;background:#4a8a6a"></div></div><div class="bar-val">130</div></div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">קצבאות לפי קבוצת גיל</div>
+          <div class="bar-chart">
+            <div class="bar-row"><div class="bar-label">0-4</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:#c8a96e"></div></div><div class="bar-val">180</div></div>
+            <div class="bar-row"><div class="bar-label">5-9</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#c8a96e"></div></div><div class="bar-val">196</div></div>
+            <div class="bar-row"><div class="bar-label">10-14</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#c8a96e"></div></div><div class="bar-val">20</div></div>
+            <div class="bar-row"><div class="bar-label">15-19</div><div class="bar-track"><div class="bar-fill" style="width:13%;background:#c8a96e"></div></div><div class="bar-val">25</div></div>
+            <div class="bar-row"><div class="bar-label">20-24</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:#c8a96e"></div></div><div class="bar-val">30</div></div>
+            <div class="bar-row"><div class="bar-label">25-29</div><div class="bar-track"><div class="bar-fill" style="width:14%;background:#c8a96e"></div></div><div class="bar-val">28</div></div>
+            <div class="bar-row"><div class="bar-label">30-34</div><div class="bar-track"><div class="bar-fill" style="width:18%;background:#c8a96e"></div></div><div class="bar-val">35</div></div>
+            <div class="bar-row"><div class="bar-label">35-39</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:#c8a96e"></div></div><div class="bar-val">30</div></div>
+            <div class="bar-row"><div class="bar-label">40-44</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:#c8a96e"></div></div><div class="bar-val">40</div></div>
+            <div class="bar-row"><div class="bar-label">45-49</div><div class="bar-track"><div class="bar-fill" style="width:23%;background:#c8a96e"></div></div><div class="bar-val">45</div></div>
+            <div class="bar-row"><div class="bar-label">50-54</div><div class="bar-track"><div class="bar-fill" style="width:26%;background:#c8a96e"></div></div><div class="bar-val">50</div></div>
+            <div class="bar-row"><div class="bar-label">55-59</div><div class="bar-track"><div class="bar-fill" style="width:28%;background:#c8a96e"></div></div><div class="bar-val">55</div></div>
+            <div class="bar-row"><div class="bar-label">60-64</div><div class="bar-track"><div class="bar-fill" style="width:18%;background:#c8a96e"></div></div><div class="bar-val">35</div></div>
+            <div class="bar-row"><div class="bar-label">65-69</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:#c8a96e"></div></div><div class="bar-val">40</div></div>
+            <div class="bar-row"><div class="bar-label">70-74</div><div class="bar-track"><div class="bar-fill" style="width:23%;background:#c8a96e"></div></div><div class="bar-val">45</div></div>
+            <div class="bar-row"><div class="bar-label">75-79</div><div class="bar-track"><div class="bar-fill" style="width:26%;background:#c8a96e"></div></div><div class="bar-val">50</div></div>
+            <div class="bar-row"><div class="bar-label">80-84</div><div class="bar-track"><div class="bar-fill" style="width:31%;background:#c8a96e"></div></div><div class="bar-val">60</div></div>
+            <div class="bar-row"><div class="bar-label">85-89</div><div class="bar-track"><div class="bar-fill" style="width:33%;background:#c8a96e"></div></div><div class="bar-val">65</div></div>
+            <div class="bar-row"><div class="bar-label">90-94</div><div class="bar-track"><div class="bar-fill" style="width:36%;background:#c8a96e"></div></div><div class="bar-val">70</div></div>
+            <div class="bar-row"><div class="bar-label">95+</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:#c8a96e"></div></div><div class="bar-val">75</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer">© Aleef Anan</div>
+</div>
+<script>
+function toggle(id){
+  var el=document.getElementById(id);
+  var isOpen=el.classList.contains('open');
+  document.querySelectorAll('.item').forEach(function(i){i.classList.remove('open');});
+  if(!isOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
